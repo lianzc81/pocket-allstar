@@ -50,6 +50,7 @@
       <div class="matchup-row">
         <div class="elite-boss-strip hidden" id="elite-boss-strip"></div>
         <button class="opp-court-pill" id="opponent-court-pill" type="button" title="当前对手球队与弱点位置"></button>
+        <button class="roof-open" id="btn-roof" type="button" data-open-roof title="绝杀之夜 · 拖动投篮赢主场"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1 2 14h8l-2 9L22 8h-9Z"/></svg>绝杀</button>
         <button class="tactic-court-pill" id="btn-tactic-draft" type="button" title="查看推荐与调整战术卡">战术板 0/6</button>
       </div>
       <div class="shootout-stage" id="hoop-stage">
@@ -246,6 +247,9 @@
         </div>
 
         <div class="subtab-pane active" id="ssub-playoffs">
+          <button type="button" class="roof-feature" data-open-roof>
+            <strong>绝杀之夜</strong><span>三球挑战 · 解锁主场</span><b>上场 ›</b>
+          </button>
           <div id="season-playoffs-body"></div>
         </div>
 
@@ -266,7 +270,7 @@
             <div class="sc-head">
               <span class="sc-icon">🚀</span>
               <div class="sc-head-text">
-                <div class="sc-title">偏好与版本 <span class="ver-chip" id="settings-ver-chip">v3.2.0</span></div>
+                <div class="sc-title">偏好与版本 <span class="ver-chip" id="settings-ver-chip">v3.3.0</span></div>
                 <div class="sc-sub">音效、震屏开关与在线热更新</div>
               </div>
             </div>
@@ -592,6 +596,39 @@
         </div>
       </div>
     </div>
+
+    <dialog id="roof-dialog" aria-labelledby="roof-name">
+      <header class="roof-head">
+        <h2 id="roof-name">绝杀之夜</h2>
+        <span>三球挑战</span>
+        <button id="roof-close" type="button" aria-label="退出挑战">✕</button>
+      </header>
+      <div id="roof-levels"></div>
+      <div class="roof-view">
+        <canvas id="roof-game" width="720" height="520" tabindex="0" aria-label="向右上方拖动篮球，松手投篮。键盘方向键瞄准，空格或回车投篮。"></canvas>
+        <div class="roof-overlay">
+          <div>得分 <strong id="roof-total"></strong> / <span id="roof-goal"></span></div>
+          <div id="roof-shots"></div>
+          <div id="roof-wind"></div>
+        </div>
+      </div>
+      <div class="roof-panel">
+        <div id="roof-progress"></div>
+        <div id="roof-message" role="status"></div>
+        <div id="roof-actions">
+          <button id="roof-two" data-points="2">两分<span>近投</span></button>
+          <button id="roof-three" data-points="3">三分<span>远投</span></button>
+        </div>
+        <div id="roof-end" hidden>
+          <button id="roof-replay">再来一局</button>
+          <button id="roof-next">下一场 ›</button>
+        </div>
+        <div id="roof-prize"></div>
+        <div class="roof-hint">绿线对准当前篮筐，金线预告移动篮筐的接球位置。<br/>方向键微调，空格投篮。可免费重试，挑战时主场暂停。</div>
+        <h3>我的主场</h3>
+        <div id="roof-themes"></div>
+      </div>
+    </dialog>
 
     <!-- MODAL 12: All-Star 3-Point Contest Mini-Game -->
     <div class="modal-backdrop hidden" id="minigame-modal">

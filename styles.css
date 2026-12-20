@@ -4233,3 +4233,119 @@ body {
   .roster-sub-row .ovr-chip, .roster-sub-row .roster-stamina-pill { padding-inline: 2px; }
   .roster-sub-row .gear-mini-pill { padding-inline: 3px; }
 }
+
+/* Rooftop series */
+.phone-shell { --arena-accent: #ff9350; }
+.shootout-zone {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--arena-accent) 18%, transparent), transparent 75%), #0c1426;
+}
+.shootout-stage { border: 1px solid #58698a; box-shadow: 0 4px 16px #06091680; }
+.score-goal-fill { background: linear-gradient(110deg,#bf4b32,var(--arena-accent)); }
+.matchup-row .opp-court-pill { display: flex; gap: 6px; flex: 1; min-width: 0; white-space: nowrap; align-items: center; }
+.opp-court-pill span { text-overflow: ellipsis; overflow: hidden; }
+.opp-court-pill b { color: #6ee2bc; font-size: .96em; }
+.opp-court-pill b:last-child { color: #ff9a96; }
+.matchup-row .tactic-court-pill { padding-inline: 8px; }
+.roof-open, .roof-feature {
+  display: flex; align-items: center; justify-content: center; gap: 3px;
+  background: linear-gradient(120deg,#513099,#422573); border: 1px solid #a783ff;
+  color: #fff; cursor: pointer; font-weight: 900; border-radius: 8px;
+}
+.roof-open { height: 30px; padding: 0 9px; font-size: 12px; flex-shrink: 0; }
+.roof-open svg { width: 14px; fill: #ffe677; transform: skew(-8deg); }
+.roof-feature {
+  width: 100%; min-height: 56px; margin-bottom: 10px; padding: 10px; gap: 9px;
+  background: linear-gradient(120deg,#532f98,#2c214b 60%,#9d4236);
+}
+.roof-feature strong { font-style: italic; font-size: 16px; }
+.roof-feature span { font-size: 11px; color: #e9d7ff; }
+.roof-feature b { margin-left: auto; color: #ffe8a4; font-size: 13px; }
+.roster-card { background: linear-gradient(105deg, #19263e, #101a31); }
+.roster-card.equipped {
+  background: linear-gradient(104deg, #173048, #14223b 55%, #112038);
+  border-left-color: #54dbba;
+}
+.roster-card .roster-name { text-shadow: 0 1px 3px #01081b; }
+.roster-card .avatar-frame { box-shadow: 0 1px 6px #030812b3; }
+.roster-card .roster-stamina-pill, .roster-card .ovr-chip { border: 0; border-radius: 5px; padding-block: 1px; }
+.roster-card .lvlup { background: linear-gradient(110deg,#7beaaa,#46d6ad); color: #092621; }
+.roster-card .card-btn { font-weight: 800; border-radius: 7px; }
+.roster-card .card-btn:active, .roof-open:active, #roof-dialog button:active { transform: scale(.96); }
+.bnav-btn.active { box-shadow: inset 0 2px var(--arena-accent); color: var(--arena-accent); }
+@media (max-width:374px), (max-height:520px) {
+  .roof-open { font-size: 11px; height: 26px; padding: 0 6px; }
+  .matchup-row .opp-court-pill { padding-inline: 4px; font-size: 10px; }
+}
+#roof-dialog {
+  width: min(428px,96vw); max-width: none; max-height: 96dvh; padding: 0;
+  border: 1px solid #485681; border-radius: 19px; background: #10172c; color: #fff;
+  box-shadow: 0 16px 60px #030618ac; font-size: 13px; overflow-y: auto;
+  scrollbar-width: thin; overscroll-behavior: contain;
+}
+#roof-dialog::backdrop { background: #04081bd6; backdrop-filter: blur(6px); }
+#roof-dialog[open] { display: grid; grid-template-columns: minmax(0,1fr); }
+.roof-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px 6px; }
+.roof-head h2 { margin: 0; font-size: 21px; font-weight: 1000; font-style: italic; }
+.roof-head span { font-weight: 700; font-size: 11px; background: #492f36; color: #ffb36e; border-radius: 5px; padding: 2px 6px; }
+#roof-dialog button {
+  border: 1px solid #354363; background: #1a2641; color: #c5d4eb;
+  border-radius: 9px; padding: 0 5px; min-height: 34px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+#roof-dialog button:disabled { opacity: .55; cursor: default; }
+#roof-dialog #roof-close { margin-left: auto; width: 34px; }
+#roof-levels, #roof-actions:not([hidden]), #roof-end:not([hidden]) { display: flex; gap: 6px; }
+#roof-levels { padding: 4px 12px 10px; }
+#roof-levels button, #roof-actions button, #roof-end button { flex: 1; }
+#roof-dialog #roof-actions button, #roof-dialog #roof-end button { min-height: 42px; font-size: 15px; }
+#roof-actions button span { font-size: 11px; margin-left: 6px; opacity: .8; }
+#roof-dialog button[aria-pressed=true], #roof-dialog #roof-next {
+  color: #22142a; border-color: #ffbe80; background: linear-gradient(115deg,#ffba5c,#ff7c44);
+}
+.roof-view { position: relative; width: 100%; align-self: center; }
+#roof-game { width: 100%; aspect-ratio: 360/260; display: block; touch-action: none; cursor: crosshair; }
+.roof-overlay { pointer-events: none; display: flex; justify-content: space-between; align-items: center; position: absolute; inset: 9px 10px auto; }
+.roof-overlay div { color: #e7f0ff; background: #08142ac7; padding: 3px 8px; border-radius: 7px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#roof-total { font-size: 21px; color: #ffd075; }
+#roof-shots { white-space: pre; }
+.roof-panel { padding: 13px 14px; }
+#roof-progress { font-size: 11px; font-weight: 700; color: #aabfe1; }
+#roof-message { margin: 5px 0 10px; min-height: 20px; font-size: 13px; font-weight: 800; }
+#roof-prize { color: #ffd074; font-weight: 700; font-size: 12px; margin: 11px 0 4px; }
+.roof-hint { font-size: 11px; line-height: 1.6; color: #a8bada; }
+.roof-panel h3 { margin: 10px 0 7px; font-size: 12px; border-top: 1px solid #303d5d; padding-top: 10px; }
+#roof-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#roof-dialog #roof-themes button[aria-pressed=true] { border-color: var(--swatch); color: var(--swatch); background: #192640; }
+@media (min-width:540px) and (orientation:landscape) {
+  #roof-dialog[open] { width: min(850px,96vw); grid-template-columns: 55% 45%; }
+  #roof-dialog .roof-head, #roof-levels { grid-column: 1 / -1; }
+  .roof-panel { padding-block: 8px; }
+  #roof-dialog .roof-view { max-width: calc((96dvh - 95px) * 1.38); justify-self: center; }
+}
+@media (max-height:700px) {
+  .roof-panel { padding: 8px 10px; }
+  #roof-message { font-size: 12px; margin: 3px 0 6px; }
+  .roof-head { padding-block: 5px; }
+  #roof-levels { padding-block: 0 6px; }
+  .roof-panel h3 { margin-top: 4px; padding-top: 5px; }
+  #roof-prize { margin-top: 6px; }
+  #roof-dialog #roof-actions button, #roof-dialog #roof-end button { min-height: 34px; }
+}
+@media (max-height: 410px) and (orientation:landscape) {
+  #roof-dialog[open] { grid-template-columns: minmax(0,1fr) minmax(260px,45%); }
+  #roof-dialog .roof-head, #roof-levels { grid-column: 1 / -1; }
+  #roof-dialog .roof-view { max-width: calc((96dvh - 85px) * 1.38); justify-self: center; }
+  .roof-panel { padding: 4px 8px; }
+  .roof-panel h3, .roof-hint { display: none; }
+  #roof-themes { margin-top: 6px; }
+  #roof-themes button { min-height: 26px; }
+}
+@media (max-height: 600px) and (orientation:portrait) {
+  #roof-dialog #roof-themes button { min-height: 27px; font-size: 11px; }
+  #roof-dialog .roof-view { max-width: 49dvh; justify-self: center; }
+  .roof-panel h3 { padding-top: 2px; margin-bottom: 4px; }
+}
+@media (max-width: 640px) and (orientation:landscape) {
+  .roof-overlay { inset: 5px 5px auto; font-size: 10px; }
+  .roof-overlay div { padding-inline: 4px; }
+  #roof-total { font-size: 15px; }
+}

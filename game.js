@@ -39,14 +39,15 @@ import {
 import { renderAvatarSVG, renderFullBodyGearSVG } from './avatars.js';
 import { renderGearSVG } from './gearArt.js';
 import { sound } from './audio.js';
+import { COURTS, paintArena, drawBall, setupRooftop } from './rooftop.js';
 
 const SAVE_KEY = 'legend_pack_league_v6_199_rare';
-const APP_VERSION = '3.2.0';
-const APP_BUILD = 2026121901;
+const APP_VERSION = '3.3.0';
+const APP_BUILD = 2026122001;
 const FALLBACK_CHANGELOG = [
-  '手机首发默认收起，紧凑球员列表支持替补和位置筛选，点「首发」可展开锁位。',
-  '打开「大名单」可按姓名、绰号、球衣号搜索，按战力、品级或体力排序，比赛继续。',
-  '换人前可对比全队战力和阵容体系，分别查看直接上阵与等级继承的效果。',
+  '绝杀之夜开启！三次出手，自选两分或三分，挑战横风和移动篮筐。',
+  '落日海湾、霓虹之城、极光之巅、黄金王朝四座主场，首胜解锁主题与抽卡券。',
+  '更新球场光影、篮球旋转、命中反馈和球员卡片，保留紧凑阵容与大名单。',
 ];
 
 let pendingUpdateInfo = null;
@@ -120,6 +121,9 @@ function createInitialState() {
     tacticRerollUsed: false,
     signin: { streak: 0, lastDate: '' },
     threePtBest: 0,
+    court: 0,
+    roofWins: 0,
+    roofBest: [0, 0, 0],
     season: { num: 1, roundIdx: 0, completed: false },
     hallOfFame: { rings: 0, championships: [], grassrootsChampion: false },
     awakenLevels: {},
@@ -207,6 +211,7 @@ function loadState() {
     const normCodex = { ...(base.unlockedCodex || {}), ...(parsed.unlockedCodex || {}) };
     for (const id of Object.keys(normRoster)) normCodex[id] = true;
     const normStage = Math.max(1, Number(parsed.stage) || 1);
+    const roofWins = Math.min(COURTS.length - 1, Math.max(0, Math.floor(Number(parsed.roofWins) || 0)));
     state = {
       ...base,
       ...parsed,
@@ -241,6 +246,9 @@ function loadState() {
       tacticRerollUsed: Boolean(parsed.tacticRerollUsed),
       signin: { streak: Number(parsed.signin?.streak) || 0, lastDate: String(parsed.signin?.lastDate || '') },
       threePtBest: Math.max(0, Number(parsed.threePtBest) || 0),
+      roofWins,
+      court: Number.isInteger(parsed.court) && parsed.court >= 0 && parsed.court <= roofWins ? parsed.court : 0,
+      roofBest: base.roofBest.map((_, i) => Math.min(9, Math.max(0, Number(parsed.roofBest?.[i]) || 0))),
       season: {
         num: Math.max(1, Number(parsed.season?.num) || 1),
         roundIdx: Math.max(0, Math.min(4, Number(parsed.season?.roundIdx) || 0)),
@@ -1480,6 +1488,7 @@ function spawnParticles(x, y, color, count = 10) {
 }
 
 function spawnPopup(x, y, text, color = '#4ade80') {
+  if (y === 45) shootout.popups = shootout.popups.filter(p => p.x !== x);
   shootout.popups.push({ x, y, text, color, life: 0.9, maxLife: 0.9 });
 }
 
@@ -1820,10 +1829,10 @@ function fireNextPlayerShot(forcedIdx = null, isAssistBonus = false) {
           : isTrioShot
           ? `🔥铁三角×2 +${pts}`
           : skillFired
-          ? `⚡+${pts}`
+          ? `${skill.name} +${formatCompactNum(pts)}`
           : combo.trioActive
           ? `🔥+${pts}`
-          : `+${pts}`;
+          : `${shotType === 'dunk' ? '扣篮' : '三分'} +${formatCompactNum(pts)}`;
         spawnPopup(97, 45, popTxt, (laodaoPutback || sigTag || isTrioShot || skillFired || followup) ? '#fde047' : '#f8fafc');
         spawnPopup(323, 45, `+${formatMoney(earned)}`, '#4ade80');
 
@@ -1984,58 +1993,15 @@ const COURT_W = 420;
 const COURT_H = 192;
 const hardwood = document.createElement('canvas');
 
+let paintedCourt = -1;
 function paintHardwood() {
   hardwood.width = canvas.width;
   hardwood.height = canvas.height;
   const c = hardwood.getContext('2d');
   c.scale(canvas.width / COURT_W, canvas.height / COURT_H);
-  c.fillStyle = '#101e39';
-  c.fillRect(0, 0, 420, 20);
-  c.font = 'italic 900 11px Arial';
-  c.textAlign = 'center';
-  c.fillStyle = '#fff5dc';
-  c.fillText('POCKET  ALL-STAR', 210, 14);
-  for (let i = 0; i < 2; i++) {
-    c.save();
-    c.translate(i * 420, 0);
-    if (i) c.scale(-1, 1);
-    c.fillStyle = '#ff7838';
-    c.fill(new Path2D('M0 0H56L39 20H0Z'));
-    for (let x = 58; x < 140; x += 9) {
-      c.strokeStyle = x < 85 ? '#ff9a52' : '#315b9c';
-      c.lineWidth = 4;
-      c.beginPath(); c.moveTo(x, 4); c.lineTo(x - 10, 16); c.stroke();
-    }
-    c.restore();
-  }
-  c.translate(0, 20);
-  const maple = c.createLinearGradient(0, 0, 0, 172);
-  maple.addColorStop(0, '#cb7a40'); maple.addColorStop(1, '#ffc27e');
-  c.fillStyle = maple;
-  c.fillRect(0, 0, 420, 172);
-  for (let row = 0; row < 22; row++) {
-    for (let i = -1; i < 6; i++) {
-      const x = i * 84 + (row * 29) % 84;
-      c.fillStyle = (row * 3 + i * 2) % 5 < 2 ? '#8f3e2019' : '#fff3ba22';
-      c.fillRect(x, row * 8, 83.4, 7.5);
-    }
-  }
-  c.strokeStyle = '#fff2d7';
-  c.lineWidth = 1.9;
-  c.strokeRect(9, 7, 402, 159);
-  c.fillStyle = '#214577';
-  c.fillRect(158, 7, 104, 73);
-  c.strokeRect(158, 7, 104, 73);
-  c.stroke(new Path2D('M158 80C158 123 262 123 262 80M191 34C191 56 229 56 229 34M39 7V54C56 190 364 190 381 54V7'));
-  c.setLineDash([5, 4]);
-  c.stroke(new Path2D('M158 80C158 37 262 37 262 80'));
-  c.setLineDash([]);
-  for (let y = 40; y <= 70; y += 10) {
-    c.fillStyle = '#fff2d7';
-    c.fillRect(152, y, 6, 2); c.fillRect(262, y, 6, 2);
-  }
-  c.fillStyle = '#9b4c274d';
-  c.fillText('★  ★  ★', 98, 146); c.fillText('★  ★  ★', 322, 146);
+  paintArena(c, state.court);
+  paintedCourt = state.court;
+  app.style.setProperty('--arena-accent', COURTS[state.court].accent);
 }
 
 function syncHiDPICanvas() {
@@ -2048,7 +2014,7 @@ function syncHiDPICanvas() {
     canvas.width = targetW;
     canvas.height = targetH;
   }
-  if (hardwood.width !== targetW || hardwood.height !== targetH) paintHardwood();
+  if (hardwood.width !== targetW || hardwood.height !== targetH || paintedCourt !== state.court) paintHardwood();
 }
 
 function drawShootoutCanvas(dt) {
@@ -2117,6 +2083,16 @@ function drawShootoutCanvas(dt) {
 
   const wobble = Math.sin(shootout.netSwish * Math.PI * 5) * shootout.netSwish * 4.5;
   shootout.netSwish = Math.max(0, shootout.netSwish - dt * 2.8);
+  if (shootout.netSwish > 0) {
+    const life = shootout.netSwish;
+    hctx.save();
+    hctx.globalAlpha = life * .9;
+    hctx.strokeStyle = shootout.clutchTimer > 0 ? '#fff1a6' : COURTS[state.court].accent;
+    hctx.lineWidth = 1.5 + 2 * life;
+    hctx.beginPath();
+    hctx.ellipse(HOOP_X, HOOP_Y, 12 + (1 - life) * 38, 7 + (1 - life) * 16, 0, 0, 2 * Math.PI);
+    hctx.stroke(); hctx.restore();
+  }
 
   hctx.strokeStyle = 'rgba(255,255,255,0.88)'; hctx.lineWidth = 1.5;
   hctx.beginPath();
@@ -2130,8 +2106,9 @@ function drawShootoutCanvas(dt) {
   hctx.lineTo(HOOP_X + 7 + wobble * 0.6, HOOP_Y + 10 + flexY);
   hctx.stroke();
 
-  hctx.beginPath(); hctx.arc(HOOP_X, HOOP_Y + flexY, 10, 0, Math.PI * 2);
-  hctx.strokeStyle = '#ff5722'; hctx.lineWidth = 3.5; hctx.stroke();
+  hctx.beginPath(); hctx.ellipse(HOOP_X, HOOP_Y + flexY, 11.5, 5, 0, 0, Math.PI * 2);
+  hctx.strokeStyle = '#621e22'; hctx.lineWidth = 5; hctx.stroke();
+  hctx.strokeStyle = '#ff7333'; hctx.lineWidth = 3; hctx.stroke();
 
   const team = getTeamComputed();
   const cfg = getStageConfig(shootout.stats.stage);
@@ -2221,8 +2198,7 @@ function drawShootoutCanvas(dt) {
     hctx.lineWidth = 2.2;
     hctx.beginPath(); hctx.moveTo(p.sx, p.sy); hctx.quadraticCurveTo((p.sx + p.ex) / 2, (p.sy + p.ey) / 2 - 18, bx, by); hctx.stroke();
     hctx.globalAlpha = 1;
-    hctx.fillStyle = '#f97316'; hctx.strokeStyle = '#090c18'; hctx.lineWidth = 1.5;
-    hctx.beginPath(); hctx.arc(bx, by, 4.8, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+    drawBall(hctx, bx, by, 5, u * 6);
     hctx.restore();
   }
 
@@ -2250,8 +2226,7 @@ function drawShootoutCanvas(dt) {
     hctx.restore();
 
     hctx.fillStyle = 'rgba(0,0,0,0.22)'; hctx.beginPath(); hctx.ellipse(bx, baseY + 6, 5, 2.2, 0, 0, Math.PI * 2); hctx.fill();
-    hctx.fillStyle = '#f97316'; hctx.strokeStyle = '#090c18'; hctx.lineWidth = 1.8;
-    hctx.beginPath(); hctx.arc(bx, by, 5.8, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+    drawBall(hctx, bx, by, 6.5, u * 9);
   }
 
   for (let i = shootout.particles.length - 1; i >= 0; i--) {
@@ -2269,8 +2244,9 @@ function drawShootoutCanvas(dt) {
     pop.y -= 30 * dt * state.speed;
     hctx.save(); hctx.globalAlpha = Math.min(1, pop.life / 0.3);
     hctx.font = '900 12.5px "PingFang SC", sans-serif'; hctx.textAlign = 'center';
-    hctx.lineWidth = 3.2; hctx.strokeStyle = '#090c18'; hctx.strokeText(pop.text, pop.x, pop.y);
-    hctx.fillStyle = pop.color; hctx.fillText(pop.text, pop.x, pop.y); hctx.restore();
+    const width = pop.x === HOOP_X ? 320 : 164;
+    hctx.lineWidth = 3.2; hctx.strokeStyle = '#090c18'; hctx.strokeText(pop.text, pop.x, pop.y, width);
+    hctx.fillStyle = pop.color; hctx.fillText(pop.text, pop.x, pop.y, width); hctx.restore();
   }
 }
 
@@ -2460,9 +2436,11 @@ function drawMiniShooter(x, y, groundY, player, gradeTier = 'c', time = 0, pose 
   }
 
   // Jersey torso
-  hctx.fillStyle = av.jersey || '#2563eb';
+  hctx.fillStyle = player.id.endsWith('_rookie') ? '#2259ae' : av.jersey || '#2563eb';
   hctx.strokeStyle = '#090c18'; hctx.lineWidth = 2;
   hctx.beginPath(); hctx.roundRect(x - 8, y - 6, 16, 11.5, 4); hctx.fill(); hctx.stroke();
+  hctx.fillStyle = av.accent || '#fff';
+  hctx.fillRect(x - 7, y - 3, 1.5, 6); hctx.fillRect(x + 5.5, y - 3, 1.5, 6);
   if (pShirt) {
     hctx.strokeStyle = pShirt.c2; hctx.lineWidth = 1.4;
     hctx.beginPath(); hctx.arc(x, y - 5.5, 3.2, 0.1 * Math.PI, 0.9 * Math.PI); hctx.stroke();
@@ -2500,8 +2478,7 @@ function drawMiniShooter(x, y, groundY, player, gradeTier = 'c', time = 0, pose 
     hctx.beginPath(); hctx.arc(lHandX, lHandY, 1.9, 0, Math.PI * 2); hctx.arc(rHandX, rHandY, 1.9, 0, Math.PI * 2); hctx.fill();
   }
   if (pose === 'dribble') {
-    hctx.fillStyle = '#f97316'; hctx.strokeStyle = '#090c18'; hctx.lineWidth = 1.2;
-    hctx.beginPath(); hctx.arc(x + 12, y + 5 + db, 3.6, 0, Math.PI * 2); hctx.fill(); hctx.stroke();
+    drawBall(hctx, x + 12, y + 5 + db, 4.3, db * .1);
   }
 
   // Head
@@ -2546,7 +2523,7 @@ function drawMiniShooter(x, y, groundY, player, gradeTier = 'c', time = 0, pose 
   }
 
   // Player name plate (with set icon when 4+ set is active!)
-  hctx.font = '800 8.5px "PingFang SC", sans-serif';
+  hctx.font = '800 8.5px "Microsoft YaHei","PingFang SC",sans-serif';
   hctx.strokeStyle = '#090c18'; hctx.lineWidth = 2.6;
   const sn = (setSeries && setCount >= 4 ? setSeries.icon : '') + player.name.split('·')[0];
   hctx.strokeText(sn, x, groundY + 21);
@@ -2562,7 +2539,7 @@ let uiAccum = 0;
 function mainLoop(now) {
   const rawDt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
-  if (pendingInheritSwap || !document.getElementById('tactic-modal').classList.contains('hidden') ||
+  if (document.getElementById('roof-dialog').open || pendingInheritSwap || !document.getElementById('tactic-modal').classList.contains('hidden') ||
       (state.stage % 10 === 0 && !document.getElementById('elite-report-modal').classList.contains('hidden'))) {
     requestAnimationFrame(mainLoop);
     return;
@@ -4537,7 +4514,7 @@ function updateShootoutHUD() {
   const tacBtn = document.getElementById('btn-tactic-draft');
   if (tacBtn) {
     const cnt = (state.activeTactics || []).length;
-    tacBtn.textContent = `战术板 ${cnt}/${MAX_ACTIVE_TACTICS}　›`;
+    tacBtn.textContent = `战术 ${cnt}/${MAX_ACTIVE_TACTICS}`;
   }
 
   const oppPill = document.getElementById('opponent-court-pill');
@@ -4545,7 +4522,10 @@ function updateShootoutHUD() {
     const opp = getStageOpponent(cfg.stageNum);
     if (opp) {
       oppPill.classList.remove('hidden');
-      oppPill.textContent = `VS  ${opp.name}　${opp.weakPos} +22%　${opp.strongPos} −12%`;
+      if (oppPill.dataset.team !== opp.id) {
+        oppPill.dataset.team = opp.id;
+        oppPill.innerHTML = `<span>${opp.name}</span> <b>${opp.weakPos} +22%</b> <b>${opp.strongPos} −12%</b>`;
+      }
       oppPill.style.borderColor = opp.color;
     } else {
       oppPill.classList.add('hidden');
@@ -5866,6 +5846,11 @@ function showToast(msg) {
 
 // ================= EVENTS =================
 function bindEvents() {
+  setupRooftop(() => state, () => {
+    saveState();
+    renderPackShop();
+    updateHUD();
+  }, sound);
   document.querySelectorAll('.bnav-btn').forEach(btn => btn.addEventListener('click', () => { sound.playClick(); switchTab(btn.dataset.tab); }));
 
   const topSettingsBtn = document.getElementById('btn-open-settings');
