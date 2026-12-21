@@ -40,14 +40,15 @@ import { renderAvatarSVG, renderFullBodyGearSVG } from './avatars.js';
 import { renderGearSVG } from './gearArt.js';
 import { sound } from './audio.js';
 import { COURTS, paintArena, drawBall, setupRooftop } from './rooftop.js';
+import { setupCardGame } from './cardgame.js';
 
 const SAVE_KEY = 'legend_pack_league_v6_199_rare';
-const APP_VERSION = '3.3.0';
-const APP_BUILD = 2026122001;
+const APP_VERSION = '3.4.0';
+const APP_BUILD = 2026122101;
 const FALLBACK_CHANGELOG = [
-  '绝杀之夜开启！三次出手，自选两分或三分，挑战横风和移动篮筐。',
-  '落日海湾、霓虹之城、极光之巅、黄金王朝四座主场，首胜解锁主题与抽卡券。',
-  '更新球场光影、篮球旋转、命中反馈和球员卡片，保留紧凑阵容与大名单。',
+  '🃏 全新玩法模式《全明星牌局》重磅上线！你的首发五虎自动化身 5 张专属球星王牌卡，开启 4 节制篮球肉鸽卡牌对战！',
+  '⚡ 攻防博弈 + 连击构筑：看穿对手进攻意图、叠防守护盾触发「🚫 零封抢断快攻 +6分」，单节连出 3 牌触发「🔥 流畅传导 +40%」与手感倍率暴涨！',
+  '🏆 3 轮肉鸽杯赛（1/4 决赛 → 半决赛 → 总决赛）：每胜一轮三选一强力战术卡 + 随机增益徽章，夺冠赢巨额钞票、6 张抽卡券与稀世护具！',
 ];
 
 let pendingUpdateInfo = null;
@@ -5851,6 +5852,14 @@ function bindEvents() {
     renderPackShop();
     updateHUD();
   }, sound);
+  setupCardGame(() => state, {
+    sound,
+    showToast,
+    formatMoney,
+    getEffectiveGradeId,
+    dropGear: dropRareGearCard,
+    onReward: () => { saveState(); renderAllPanels(); },
+  });
   document.querySelectorAll('.bnav-btn').forEach(btn => btn.addEventListener('click', () => { sound.playClick(); switchTab(btn.dataset.tab); }));
 
   const topSettingsBtn = document.getElementById('btn-open-settings');

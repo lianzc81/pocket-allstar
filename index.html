@@ -51,6 +51,7 @@
         <div class="elite-boss-strip hidden" id="elite-boss-strip"></div>
         <button class="opp-court-pill" id="opponent-court-pill" type="button" title="当前对手球队与弱点位置"></button>
         <button class="roof-open" id="btn-roof" type="button" data-open-roof title="绝杀之夜 · 拖动投篮赢主场"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1 2 14h8l-2 9L22 8h-9Z"/></svg>绝杀</button>
+        <button class="roof-open cg-open-btn" id="btn-cardgame" type="button" data-open-cardgame title="全明星牌局 · 篮球肉鸽卡牌对战">🃏牌局</button>
         <button class="tactic-court-pill" id="btn-tactic-draft" type="button" title="查看推荐与调整战术卡">战术板 0/6</button>
       </div>
       <div class="shootout-stage" id="hoop-stage">
@@ -247,9 +248,14 @@
         </div>
 
         <div class="subtab-pane active" id="ssub-playoffs">
-          <button type="button" class="roof-feature" data-open-roof>
-            <strong>绝杀之夜</strong><span>三球挑战 · 解锁主场</span><b>上场 ›</b>
-          </button>
+          <div class="season-modes-row">
+            <button type="button" class="roof-feature" data-open-roof>
+              <strong>⚡ 绝杀之夜</strong><span>三球挑战 · 解锁主场</span><b>上场 ›</b>
+            </button>
+            <button type="button" class="roof-feature cg-feature" data-open-cardgame>
+              <strong>🃏 全明星牌局</strong><span>肉鸽卡牌 · 赢护具与券</span><b>开牌 ›</b>
+            </button>
+          </div>
           <div id="season-playoffs-body"></div>
         </div>
 
@@ -691,6 +697,20 @@
           <button class="big-btn" id="btn-er-coach">调整战术</button>
           <button class="big-btn primary" id="btn-er-retry">立即再战</button>
         </div>
+      </div>
+    </div>
+
+    <!-- MODAL 15: 《全明星牌局》 Roguelike Basketball Deckbuilder Card Game -->
+    <div class="modal-backdrop hidden" id="cardgame-modal">
+      <div class="detail-sheet cardgame-sheet">
+        <div class="detail-head">
+          <span class="sec-title">🃏 全明星牌局 · 篮球肉鸽卡牌</span>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="mini-icon-btn" id="btn-cg-newrun" title="重新开一轮牌局">🔄</button>
+            <button class="mini-icon-btn" id="btn-close-cardgame">✕</button>
+          </div>
+        </div>
+        <div id="cardgame-body"></div>
       </div>
     </div>
 

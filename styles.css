@@ -4349,3 +4349,234 @@ body {
   .roof-overlay div { padding-inline: 4px; }
   #roof-total { font-size: 15px; }
 }
+
+/* ================= v3.4.0 《全明星牌局》 ROGUELIKE CARD GAME ================= */
+.cg-open-btn {
+  background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+  color: #fff !important;
+  border-color: rgba(244, 114, 182, 0.7) !important;
+}
+.season-modes-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.season-modes-row .roof-feature {
+  margin-bottom: 0;
+}
+.cg-feature {
+  background: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #be185d 100%) !important;
+  border-color: #f472b6 !important;
+}
+
+.cardgame-sheet {
+  max-width: 440px;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.cg-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.cg-round-pill {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1.5px solid #fbbf24;
+  color: #fde047;
+}
+.cg-relics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.cg-relic-pill {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(124, 58, 237, 0.25);
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  color: #e9d5ff;
+}
+.cg-relic-pill.muted {
+  background: rgba(30, 41, 59, 0.75);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #94a3b8;
+}
+
+.cg-scoreboard {
+  display: grid;
+  grid-template-columns: 78px 1fr 78px;
+  gap: 6px;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  border: 2px solid #334155;
+  border-radius: 13px;
+  padding: 8px;
+  margin-bottom: 6px;
+}
+.cg-side { text-align: center; }
+.cg-side-lbl { font-size: 10px; font-weight: 900; color: #94a3b8; }
+.cg-side-score { font-size: 24px; font-weight: 900; color: #4ade80; line-height: 1.1; }
+.cg-side.away .cg-side-score { color: #fb7185; }
+.cg-mid-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.cg-intent {
+  font-size: 11px;
+  font-weight: 900;
+  color: #fda4af;
+  background: rgba(159, 18, 57, 0.35);
+  border: 1px solid rgba(251, 113, 133, 0.5);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+.cg-buffs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+.cg-buffs b { color: #38bdf8; }
+.cg-x2-pill {
+  background: rgba(250, 204, 21, 0.25);
+  color: #fde047;
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-weight: 900;
+}
+
+.cg-log {
+  background: rgba(11, 17, 35, 0.85);
+  border: 1.5px solid rgba(148, 163, 184, 0.2);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fef08a;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.cg-energy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.cg-energy-orb {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #111827;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 2px solid #fef08a;
+  white-space: nowrap;
+}
+.cg-pile-info {
+  font-size: 10px;
+  font-weight: 800;
+  color: #94a3b8;
+  flex: 1;
+  text-align: center;
+}
+.cg-end-btn { white-space: nowrap; padding: 6px 10px; font-size: 11px; }
+
+.cg-hand-grid, .cg-draft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.cg-card {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #475569;
+  border-radius: 12px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.cg-card:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+.cg-card:active:not(:disabled) { transform: scale(0.96); }
+.cg-card.disabled { opacity: 0.42; cursor: not-allowed; }
+.cg-card.type-atk { border-color: #f97316; background: linear-gradient(180deg, #3b1c0c 0%, #111827 100%); }
+.cg-card.type-def { border-color: #38bdf8; background: linear-gradient(180deg, #0c2c4a 0%, #111827 100%); }
+.cg-card.type-tac { border-color: #c084fc; background: linear-gradient(180deg, #2e1065 0%, #111827 100%); }
+.cg-card.is-star { border-color: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.35); background: linear-gradient(180deg, #451a03 0%, #1e1b4b 100%); }
+.cg-card.rar-epic { border-color: #fbbf24; }
+.cg-card.rar-rare { border-color: #38bdf8; }
+
+.cg-card-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 900;
+}
+.cg-cost {
+  background: #f59e0b;
+  color: #111;
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+.cg-pts-tag { color: #fde047; font-size: 10px; font-weight: 900; }
+.cg-pts-tag.def { color: #7dd3fc; }
+.cg-card-art { height: 42px; display: flex; align-items: center; justify-content: center; }
+.cg-icon { font-size: 26px; line-height: 1; }
+.cg-star-av { width: 40px; height: 40px; border-radius: 8px; overflow: hidden; border: 1.5px solid #fbbf24; }
+.cg-star-av svg { width: 100%; height: 100%; display: block; }
+.cg-card-name { font-size: 11px; font-weight: 900; color: #f8fafc; line-height: 1.15; }
+.cg-card-desc { font-size: 9.5px; font-weight: 700; color: #cbd5e1; line-height: 1.25; }
+
+.cg-banner {
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cg-banner.win {
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.45), rgba(120, 53, 15, 0.55));
+  border: 2px solid #fbbf24;
+}
+.cg-banner.lose {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.45), rgba(30, 41, 59, 0.9));
+  border: 2px solid #fb7185;
+}
+.cg-banner-title { font-size: 16px; font-weight: 900; color: #fef08a; }
+.cg-banner-sub { font-size: 12px; font-weight: 800; color: #e2e8f0; }
+.cg-relic-gain {
+  font-size: 11px;
+  color: #c4b5fd;
+  background: rgba(124, 58, 237, 0.25);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+.cg-record-line { font-size: 11px; color: #94a3b8; }
+.cg-record-line b { color: #fde047; }
+.cg-draft-title { font-size: 12.5px; font-weight: 900; color: #fde047; text-align: center; margin-bottom: 8px; }

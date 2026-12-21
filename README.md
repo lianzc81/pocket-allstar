@@ -6,7 +6,7 @@
 
 [![Online Demo](https://img.shields.io/badge/立即开玩-Cloudflare_Pages-f97316?style=for-the-badge&logo=cloudflare&logoColor=white)](https://legend-pack-league.pages.dev)
 [![Android APK](https://img.shields.io/badge/Android_APK-下载安装包-22c55e?style=for-the-badge&logo=android&logoColor=white)](https://github.com/lianzc81-bot/pocket-allstar/releases/latest)
-[![Version](https://img.shields.io/badge/Version-v3.3.0-3b82f6?style=for-the-badge)](./version.json)
+[![Version](https://img.shields.io/badge/Version-v3.4.0-3b82f6?style=for-the-badge)](./version.json)
 [![Players](https://img.shields.io/badge/全明星图鉴-100_位球星-10b981?style=for-the-badge)](./球员名单.md)
 
 [🎮 在线试玩](https://legend-pack-league.pages.dev) · [📱 安卓 APK 下载](https://github.com/lianzc81-bot/pocket-allstar/releases/latest) · [📸 截图预览](#-游戏截图预览) · [📋 100人球员名单](./球员名单.md) · [✨ 核心玩法](#-核心玩法)
@@ -171,6 +171,10 @@ python -m http.server 8080
 ---
 
 ## 📝 近期更新日志
+
+### `v3.4.0`
+- **🃏 全新《全明星牌局》篮球肉鸽卡牌模式**（[cardgame.js](file:///D:/新建文件夹/cardgame.js)）：你的当前首发五虎自动生成 5 张专属球星王牌卡，搭配 18 张流派构筑卡与 6 大肉鸽增益徽章，进行 4 节制能量出牌攻防对决
+- **⚡ 深度牌局机制**：对手意图预告、防守护盾零封反击（+6 分 & 下节能量 +1）、单节 3 连出牌触发「流畅传导 +40%」、3 轮杯赛每胜三选一构筑，夺冠直发钞票、6 张抽卡券与稀世护具
 
 ### `v3.3.0`
 - **绝杀之夜**。点击球场上方的「绝杀」或进入「赛事 → 季后赛」。每局三投，自选两分近投或三分远投，向右上拖动篮球再松手。键盘可用方向键瞄准、空格出手。
