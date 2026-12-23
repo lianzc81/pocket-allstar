@@ -5,11 +5,11 @@
 **一款零依赖、全端自适应的纯前端篮球挂机 × 卡牌收集养成游戏**
 
 [![Online Demo](https://img.shields.io/badge/立即开玩-Cloudflare_Pages-f97316?style=for-the-badge&logo=cloudflare&logoColor=white)](https://legend-pack-league.pages.dev)
-[![Android APK](https://img.shields.io/badge/Android_APK-下载安装包-22c55e?style=for-the-badge&logo=android&logoColor=white)](https://github.com/lianzc81-bot/pocket-allstar/releases/latest)
+[![Android APK](https://img.shields.io/badge/Android_APK-下载安装包-22c55e?style=for-the-badge&logo=android&logoColor=white)](https://github.com/lianzc81/pocket-allstar/releases/latest)
 [![Version](https://img.shields.io/badge/Version-v3.4.0-3b82f6?style=for-the-badge)](./version.json)
 [![Players](https://img.shields.io/badge/全明星图鉴-100_位球星-10b981?style=for-the-badge)](./球员名单.md)
 
-[🎮 在线试玩](https://legend-pack-league.pages.dev) · [📱 安卓 APK 下载](https://github.com/lianzc81-bot/pocket-allstar/releases/latest) · [📸 截图预览](#-游戏截图预览) · [📋 100人球员名单](./球员名单.md) · [✨ 核心玩法](#-核心玩法)
+[🎮 在线试玩](https://legend-pack-league.pages.dev) · [📱 安卓 APK 下载](https://github.com/lianzc81/pocket-allstar/releases/latest) · [📸 截图预览](#-游戏截图预览) · [📋 100人球员名单](./球员名单.md) · [✨ 核心玩法](#-核心玩法)
 
 </div>
 
@@ -142,7 +142,7 @@ pocket-allstar/
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/lianzc81-bot/pocket-allstar.git
+git clone https://github.com/lianzc81/pocket-allstar.git
 cd pocket-allstar
 
 # 2. 启动任意本地静态服务（例如 Node serve 或 Python）
