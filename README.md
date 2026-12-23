@@ -256,6 +256,6 @@ python -m http.server 8080
 
 <div align="center">
 
-Made with 🏀 & ❤️ · **[点击前往线上版体验](https://legend-pack-league.pages.dev)**
+Made with 🏀 & ❤️ by **lianzc81** & **Google Antigravity (Gemini)** · **[点击前往线上版体验](https://legend-pack-league.pages.dev)**
 
 </div>
